@@ -7,7 +7,7 @@ FIRMA = {
     "ad": "Baytak Oto Kurtarma",
     "uzun": "Baytak Oto Kurtarma Yol Yardım",
     "yetkili": "Yunus Emre Baytak",
-    "alan": "https://ALANADI",          # alan adı netleşince yazılacak
+    "alan": "https://baytakotokurtarma.com.tr",
     "tel": "+905545349085",
     "tel_goster": "0554 534 90 85",
     "wa": "905545349085",               # WhatsApp aynı numara varsayıldı — teyit edilecek
