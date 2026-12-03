@@ -119,3 +119,22 @@ svg{width:1.2em;height:1.2em;fill:currentColor;flex:none}
  .bk-kartlar,.bk-adimlar,.bk-bolge-liste,.bk-iletisim,.bk-footer-grid{grid-template-columns:1fr}
  .bk-btn{width:100%}.bk-ust-serit{font-size:.75rem}
 }
+
+/* yanıp sönen üçgen yol levhası (reflektör) */
+.bk-sb-foto{position:relative}
+.bk-ucgen{position:absolute;z-index:2;width:96px;pointer-events:none}
+.bk-sb-foto .bk-ucgen{left:-26px;top:-30px}
+.bk-sb:not(.bk-sb--foto) .bk-ucgen{right:6%;top:50%;margin-top:-56px;width:112px}
+.bk-ucgen svg{width:100%;height:auto;display:block;overflow:visible}
+.bk-ucgen-dis{fill:#e3170a;stroke:#fff;stroke-width:5;stroke-linejoin:round}
+.bk-ucgen-ic{fill:var(--koyu)}
+.bk-ucgen svg{animation:bk-yan 1.1s steps(1,end) infinite;filter:drop-shadow(0 0 0 rgba(255,60,20,0))}
+@keyframes bk-yan{0%{filter:drop-shadow(0 0 14px rgba(255,70,20,.95)) drop-shadow(0 0 30px rgba(255,120,0,.6));opacity:1}50%{filter:drop-shadow(0 4px 8px rgba(0,0,0,.35));opacity:.55}}
+@media (max-width:900px){.bk-sb-foto .bk-ucgen{left:auto;right:10px;top:-22px;width:72px}.bk-sb:not(.bk-sb--foto) .bk-ucgen{display:none}}
+@media (prefers-reduced-motion:reduce){.bk-ucgen svg{animation:none}}
+
+/* logo (beyaz kapsül içinde) */
+.bk-logo{background:#fff;border-radius:10px;padding:6px 12px;flex:none}
+.bk-logo img{height:44px;width:auto;display:block}
+.bk-logo--alt{display:inline-flex;margin-bottom:10px}
+@media (max-width:600px){.bk-logo{padding:5px 9px}.bk-logo img{height:36px}}

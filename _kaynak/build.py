@@ -95,7 +95,7 @@ def ust(aktif):
     m = "".join(f'<a href="{u}"{ac if u == aktif else ""}>{a}</a>' for u, a in MENU)
     return f'''<div class="bk-ust-serit"><div class="bk-kap">7/24 Gaziantep oto kurtarma ve çekici · Şehir içi ve şehirler arası transfer</div></div>
 <header class="bk-header"><div class="bk-kap bk-header-ic">
-<a class="bk-logo" href="/" aria-label="{E(FIRMA['ad'])} ana sayfa">{IKON_CEKICI}<span><b>BAYTAK</b><small>Oto Kurtarma · Yol Yardım</small></span></a>
+<a class="bk-logo" href="/" aria-label="{E(FIRMA['ad'])} ana sayfa"><img src="/logo.png" width="440" height="100" alt="Baytak Oto Kurtarma · Yol Yardım logosu"></a>
 <button class="bk-menu-ac" aria-label="Menüyü aç" aria-expanded="false" aria-controls="bk-nav"><span></span><span></span><span></span></button>
 <nav id="bk-nav" class="bk-nav">{m}</nav>
 <a class="bk-header-tel" href="tel:{TEL}">{IKON_TEL}<span>{TELG}</span></a>
@@ -106,7 +106,7 @@ def alt():
     hz = "".join(f'<li><a href="/{s}/">{E(a)}</a></li>' for s, a, *_ in HIZMETLER)
     il = "".join(f'<li><a href="/{s}-oto-kurtarma/">{E(a)} Oto Kurtarma</a></li>' for s, a, *_ in ILCELER)
     return f'''<footer class="bk-footer"><div class="bk-kap bk-footer-grid">
-<div><a class="bk-logo bk-logo--alt" href="/">{IKON_CEKICI}<span><b>BAYTAK</b><small>Oto Kurtarma · Yol Yardım</small></span></a>
+<div><a class="bk-logo bk-logo--alt" href="/"><img src="/logo.png" width="440" height="100" alt="Baytak Oto Kurtarma · Yol Yardım logosu"></a>
 <p>Gaziantep ve ilçelerinde 7/24 oto kurtarma, çekici, yol yardım ve şehirler arası araç transferi.</p>
 <p class="bk-footer-tel"><a href="tel:{TEL}">{TELG}</a></p><p>Yetkili: {E(FIRMA['yetkili'])}</p></div>
 <div><h2>Hizmetler</h2><ul>{hz}</ul></div>
@@ -181,7 +181,7 @@ def sablon(yol_url, title, desc, govde, aktif="", schema=None, og_img="/img/payl
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{ALAN}{yol_url}">
 <meta property="og:image" content="{ALAN}{og_img}"><meta name="twitter:card" content="summary_large_image">
 <meta name="geo.region" content="TR-27"><meta name="geo.placename" content="Gaziantep">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/stil.css?v={SURUM}">
+<link rel="icon" href="/favicon.png" sizes="48x48" type="image/png"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/stil.css?v={SURUM}">
 <script type="application/ld+json">{ld}</script>{gtag_blok()}
 </head><body>
 <a class="bk-atla" href="#icerik">İçeriğe geç</a>
@@ -236,8 +236,12 @@ def cta_blok(baslik="Yolda mı kaldınız? Hemen arayın.", metin="7 gün 24 saa
     return f'<section class="bk-cta-bant"><div class="bk-kap"><h2>{E(baslik)}</h2><p>{E(metin)}</p>{butonlar("bk-cta--orta")}</div></section>'
 
 
+UCGEN = ('<div class="bk-ucgen" aria-hidden="true"><svg viewBox="0 0 120 106"><path class="bk-ucgen-dis" d="M60 6 114 100H6z"/>'
+         '<path class="bk-ucgen-ic" d="M60 30 92 86H28z"/></svg></div>')
+
+
 def sayfa_bas(h1, giris, foto=None, alt_yazi="", kucuk=""):
-    f = f'<div class="bk-sb-foto">{resim(foto, alt_yazi, "(max-width: 900px) 100vw, 45vw", oncelik=True)}</div>' if foto else ""
+    f = f'<div class="bk-sb-foto">{UCGEN}{resim(foto, alt_yazi, "(max-width: 900px) 100vw, 45vw", oncelik=True)}</div>' if foto else UCGEN
     k = f'<p class="bk-ust-etiket">{E(kucuk)}</p>' if kucuk else ""
     return f'''<section class="bk-sb{' bk-sb--foto' if foto else ''}"><div class="bk-kap bk-sb-ic"><div>{k}<h1>{E(h1)}</h1><p class="bk-sb-giris">{E(giris)}</p>{butonlar()}
 <ul class="bk-rozet"><li>7/24 çağrı</li><li>Kayar kasalı çekici</li><li>Şehir içi & şehirler arası</li></ul></div>{f}</div></section>'''
@@ -427,11 +431,24 @@ def temizle():
         shutil.rmtree(p) if p.is_dir() else p.unlink()
 
 
+def logo_hazirla():
+    from PIL import Image
+    L = Image.open(KAYNAK / "foto" / "logo.png").convert("RGBA")
+    L.resize((440, round(L.height * 440 / L.width)), Image.LANCZOS).save(KOK / "logo.png", optimize=True)
+    S = Image.open(KAYNAK / "foto" / "simge.png").convert("RGBA")
+    for boyut, ad in ((48, "favicon.png"), (180, "apple-touch-icon.png")):
+        z = Image.new("RGBA", (boyut, boyut), (255, 255, 255, 255))
+        k = S.copy(); k.thumbnail((round(boyut * .9), round(boyut * .9)), Image.LANCZOS)
+        z.alpha_composite(k, ((boyut - k.width) // 2, (boyut - k.height) // 2))
+        z.convert("RGB").save(KOK / ad, optimize=True)
+
+
 def main():
     temizle()
     gorselleri_hazirla()
     shutil.copy(KAYNAK / "stil.css", KOK / "stil.css")
     shutil.copy(KAYNAK / "site.js", KOK / "site.js")
+    logo_hazirla()
     (KOK / "favicon.svg").write_text(
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1b1d21"/>'
         '<path d="M8 40V28h12l5 6h5V20h4l8 16h14v4z" fill="#f39200"/><circle cx="19" cy="44" r="5" fill="#ffc400"/><circle cx="47" cy="44" r="5" fill="#ffc400"/></svg>',
