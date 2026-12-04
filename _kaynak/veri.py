@@ -15,7 +15,7 @@ FIRMA = {
     "il": "Gaziantep",
     "adres": "İstiklal Mah. 76124 Nolu Sk. No:17/B",   # kullanıcı 2026-12-04
     "ilce": "Şahinbey",
-    "gtag_ids": ["AW-18613330176"],     # Ads 171-215-5196 (yunusemrebaytak410); GA4 G- gelince eklenecek
+    "gtag_ids": ["AW-18613330176", "G-L6KNJD0DTT"],  # Ads 171-215-5196 + GA4 a418626961 p567407130 (yunusemrebaytak410)
     "aw": "AW-18613330176",
     "aw_tel": "nq8pCI36kMUdEIDCw6tF",   # Telefon tıklama
     "aw_wa": "i7_YCJD6kMUdEIDCw6tF",    # WhatsApp tıklama
