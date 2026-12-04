@@ -3,9 +3,9 @@
 
 HIZMET_METIN = {
     "oto-kurtarma": {
-        "title": "Gaziantep Oto Kurtarma 7/24 | Baytak Oto Kurtarma",
+        "title": "Gaziantep Oto Kurtarma ve Oto Çekici 7/24 | Baytak",
         "desc": "Gaziantep oto kurtarma: arızalı ve kazalı araçlar için 7/24 çekici, şehir içi ve şehirler arası transfer. Hemen arayın: 0554 534 90 85",
-        "h1": "Gaziantep Oto Kurtarma",
+        "h1": "Gaziantep Oto Kurtarma ve Oto Çekici 7/24",
         "giris": "Arıza, kaza ya da lastik sorunu yüzünden yolda kaldıysanız bir telefon yeterli. Aracınızı bulunduğu yerden alıp servise, eve ya da istediğiniz adrese taşıyoruz.",
         "bolumler": [
             ("Oto kurtarma nedir, ne zaman gerekir?", "Oto kurtarma, kendi gücüyle hareket edemeyen ya da trafikte güvenle sürülemeyecek durumdaki aracın çekici ile bulunduğu yerden alınıp başka bir adrese taşınmasıdır. Motor arızası, şanzıman ya da debriyaj sorunu, kaza sonrası hasar, yolda kalan elektrikli sistemler veya sürücünün aracı kullanamayacağı her durumda oto kurtarma hizmetine ihtiyaç duyulur. Aracı zorlayarak sürmeye çalışmak, küçük bir arızanın büyük bir masrafa dönüşmesine yol açabilir."),
@@ -22,7 +22,7 @@ HIZMET_METIN = {
     "cekici-hizmeti": {
         "title": "Gaziantep Çekici Hizmeti 7/24 | Baytak Oto Kurtarma",
         "desc": "Gaziantep çekici hizmeti: kayar kasalı çekici ile binek ve hafif ticari araç taşıma. 7/24 çağrı: 0554 534 90 85",
-        "h1": "Gaziantep Çekici Hizmeti",
+        "h1": "Gaziantep Çekici Hizmeti 7/24",
         "giris": "Kayar kasalı çekicimizle aracınızı tekerlekleri yerden kesilmiş şekilde, güvenle taşıyoruz. Şehir içinde ya da şehir dışında, ihtiyaç duyduğunuz her an arayabilirsiniz.",
         "bolumler": [
             ("Kayar kasalı çekici neden önemli?", "Kayar kasalı (platformlu) çekicilerde araç, kasanın üzerine tamamen yüklenir ve dört tekerleği de yerden kesilmiş olarak taşınır. Bu yöntem, tek akstan kaldırarak çekmeye göre şanzıman, aks ve tampon gibi parçaları zorlamaz. Özellikle otomatik vites, dört çeker ya da alçak gövdeli araçlarda platformla taşıma en güvenli seçenektir."),

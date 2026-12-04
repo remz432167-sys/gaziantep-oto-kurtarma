@@ -105,7 +105,13 @@ svg{width:1.2em;height:1.2em;fill:currentColor;flex:none}
 
 @media (min-width:901px){body{padding-bottom:0}.bk-sabit{display:none}}
 @media (max-width:1100px){.bk-header-tel span{display:none}.bk-nav a{padding:8px 8px;font-size:.9rem}}
+.bk-guven{background:#fff;border-bottom:1px solid var(--cizgi)}
+.bk-guven ul{list-style:none;margin:0 auto;padding-top:18px;padding-bottom:18px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px 22px}
+.bk-guven li{border-left:4px solid var(--turuncu);padding-left:12px}
+.bk-guven b{display:block;color:var(--koyu);font-size:.98rem}
+.bk-guven span{display:block;color:var(--soluk);font-size:.88rem;line-height:1.35}
 @media (max-width:900px){
+ .bk-guven ul{grid-template-columns:1fr 1fr}
  .bk-menu-ac{display:block}.bk-header-tel{display:none}
  .bk-nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--koyu);flex-direction:column;padding:10px 20px 18px;border-top:1px solid #33363d}
  .bk-nav.acik{display:flex}.bk-nav a{padding:12px;font-size:1rem}

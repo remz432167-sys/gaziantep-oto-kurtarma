@@ -104,14 +104,14 @@ def ust(aktif):
 
 def alt():
     hz = "".join(f'<li><a href="/{s}/">{E(a)}</a></li>' for s, a, *_ in HIZMETLER)
-    il = "".join(f'<li><a href="/{s}-oto-kurtarma/">{E(a)} Oto Kurtarma</a></li>' for s, a, *_ in ILCELER)
+    il = "".join(f'<li><a href="/{s}-oto-kurtarma/">{E(a)} Oto Çekici</a></li>' for s, a, *_ in ILCELER)
     return f'''<footer class="bk-footer"><div class="bk-kap bk-footer-grid">
 <div><a class="bk-logo bk-logo--alt" href="/"><img src="/logo.png" width="440" height="100" alt="Baytak Oto Kurtarma · Yol Yardım logosu"></a>
 <p>Gaziantep ve ilçelerinde 7/24 oto kurtarma, çekici, yol yardım ve şehirler arası araç transferi.</p>
 <p class="bk-footer-tel"><a href="tel:{TEL}">{TELG}</a></p><p>Yetkili: {E(FIRMA['yetkili'])}</p><p>{E(ADRES_TAM)}</p></div>
 <div><h2>Hizmetler</h2><ul>{hz}</ul></div>
 <div><h2>İlçeler</h2><ul>{il}</ul></div>
-</div><div class="bk-kap bk-footer-alt">© {FIRMA['ad']} · Gaziantep · <a href="/iletisim/">İletişim</a></div></footer>
+</div><div class="bk-kap bk-footer-alt">© {FIRMA['ad']} · Gaziantep · <a href="/iletisim/">İletişim</a> · <a href="/gizlilik/">Gizlilik ve Çerezler</a></div></footer>
 <div class="bk-sabit"><a class="bk-sabit-ara" href="tel:{TEL}">{IKON_TEL}<span>Ara</span></a><a class="bk-sabit-wa" href="{WA}" target="_blank" rel="noopener">{IKON_WA}<span>WhatsApp</span></a></div>'''
 
 
@@ -199,19 +199,20 @@ def sablon(yol_url, title, desc, govde, aktif="", schema=None, og_img="/img/payl
         SAYFALAR.append(yol_url)
 
 
-SURUM = "1"
+SURUM = "2"
 
 
 # ---------------------------------------------------------------- bloklar
-def hizmet_kartlari(baslik="Hizmetlerimiz", alt_metin=""):
-    k = "".join(f'''<a class="bk-kart" href="/{s}/">{resim(f, a, "(max-width: 700px) 100vw, 33vw")}<div><h3>{E(a)}</h3><p>{E(m)}</p><span class="bk-ok">Detaylı bilgi →</span></div></a>'''
-                for s, a, f, m in HIZMETLER)
+def hizmet_kartlari(baslik="Hizmetlerimiz", alt_metin="", ilce="", haric=None):
+    on = f"{ilce} " if ilce else ""
+    k = "".join(f'''<a class="bk-kart" href="/{s}/">{resim(f, on + a, "(max-width: 700px) 100vw, 33vw")}<div><h3>{E(on + a)}</h3><p>{E(m)}</p><span class="bk-ok">Detaylı bilgi →</span></div></a>'''
+                for s, a, f, m in HIZMETLER if s != haric)
     am = f"<p class=\"bk-bolum-alt\">{E(alt_metin)}</p>" if alt_metin else ""
     return f'<section class="bk-bolum"><div class="bk-kap"><h2>{E(baslik)}</h2>{am}<div class="bk-kartlar">{k}</div></div></section>'
 
 
 def ilce_izgara(haric=None, baslik="Gaziantep'in tüm ilçelerindeyiz"):
-    k = "".join(f'<a href="/{s}-oto-kurtarma/"><b>{E(a)}</b><small>{E(y)}</small></a>' for s, a, b, y, *_ in ILCELER if s != haric)
+    k = "".join(f'<a href="/{s}-oto-kurtarma/"><b>{E(a)} Oto Çekici</b><small>{E(y)}</small></a>' for s, a, b, y, *_ in ILCELER if s != haric)
     return f'<section class="bk-bolum bk-bolum--koyu"><div class="bk-kap"><h2>{E(baslik)}</h2><div class="bk-ilceler">{k}</div></div></section>'
 
 
@@ -238,15 +239,27 @@ def cta_blok(baslik="Yolda mı kaldınız? Hemen arayın.", metin="7 gün 24 saa
     return f'<section class="bk-cta-bant"><div class="bk-kap"><h2>{E(baslik)}</h2><p>{E(metin)}</p>{butonlar("bk-cta--orta")}</div></section>'
 
 
+def guven_seridi():
+    k = [("7/24 açık", "Gece, hafta sonu ve tatil günleri dahil"),
+         ("Fiyat baştan", "Telefonda konuşulur, sürpriz ek ücret yok"),
+         ("Yetkili", FIRMA["yetkili"]),
+         ("Adres", ADRES_TAM)]
+    li = "".join(f"<li><b>{E(a)}</b><span>{E(b)}</span></li>" for a, b in k)
+    return f'<section class="bk-guven" aria-label="Neden Baytak"><ul class="bk-kap">{li}</ul></section>'
+
+
 UCGEN = ('<div class="bk-ucgen" aria-hidden="true"><svg viewBox="0 0 120 106"><path class="bk-ucgen-dis" d="M60 6 114 100H6z"/>'
          '<path class="bk-ucgen-ic" d="M60 30 92 86H28z"/></svg></div>')
 
 
-def sayfa_bas(h1, giris, foto=None, alt_yazi="", kucuk=""):
+ROZET = ["7/24 çağrı", "Kayar kasalı çekici", "Şehir içi & şehirler arası"]
+
+
+def sayfa_bas(h1, giris, foto=None, alt_yazi="", kucuk="", rozet=None):
     f = f'<div class="bk-sb-foto">{UCGEN}{resim(foto, alt_yazi, "(max-width: 900px) 100vw, 45vw", oncelik=True)}</div>' if foto else UCGEN
     k = f'<p class="bk-ust-etiket">{E(kucuk)}</p>' if kucuk else ""
     return f'''<section class="bk-sb{' bk-sb--foto' if foto else ''}"><div class="bk-kap bk-sb-ic"><div>{k}<h1>{E(h1)}</h1><p class="bk-sb-giris">{E(giris)}</p>{butonlar()}
-<ul class="bk-rozet"><li>7/24 çağrı</li><li>Kayar kasalı çekici</li><li>Şehir içi & şehirler arası</li></ul></div>{f}</div></section>'''
+<ul class="bk-rozet">{"".join(f"<li>{E(r)}</li>" for r in (rozet or ROZET))}</ul></div>{f}</div></section>'''
 
 
 # ---------------------------------------------------------------- sayfalar
@@ -302,15 +315,15 @@ def hizmet_sayfasi(s, ad, foto, kart):
     url = f"/{s}/"
     yol = [("Ana Sayfa", "/"), ("Hizmetler", "/hizmetler/"), (ad, None)]
     bol = "".join(f"<h2>{E(b)}</h2><p>{E(p)}</p>" for b, p in m["bolumler"] + ORTAK_HIZMET)
-    diger = "".join(f'<li><a href="/{s2}/">{E(a2)}</a></li>' for s2, a2, *_ in HIZMETLER if s2 != s)
-    ilce = "".join(f'<a href="/{s2}-oto-kurtarma/">{E(a2)}</a>' for s2, a2, *_ in ILCELER)
-    govde = (kirinti(yol) + sayfa_bas(m["h1"], m["giris"], foto, ALT[int(foto[3:])], "Baytak Oto Kurtarma")
-             + f'''<section class="bk-bolum"><div class="bk-kap bk-iki"><article class="bk-metin">{bol}
-<h2>Sık sorulan sorular</h2>{sss_html(m["sss"])}</article>
-<aside class="bk-yan"><div class="bk-yan-kutu"><h2>Hemen ulaşın</h2><p>7/24 çağrı alıyoruz.</p>{butonlar("bk-cta--dik")}</div>
-<div class="bk-yan-kutu"><h2>Diğer hizmetler</h2><ul>{diger}</ul></div>
-<div class="bk-yan-kutu"><h2>Hizmet verdiğimiz ilçeler</h2><div class="bk-etiketler">{ilce}</div></div></aside></div></section>'''
-             + adimlar_blok() + galeri_blok(3) + cta_blok())
+    govde = (kirinti(yol) + sayfa_bas(m["h1"], m["giris"], foto, ALT[int(foto[3:])], "Baytak Oto Kurtarma · Gaziantep 7/24")
+             + guven_seridi()
+             + f'<section class="bk-bolum bk-bolum--acik"><div class="bk-kap bk-metin">{bol}</div></section>'
+             + adimlar_blok()
+             + galeri_blok(6)
+             + f'<section class="bk-bolum"><div class="bk-kap bk-metin"><h2>Sık sorulan sorular</h2>{sss_html(m["sss"])}</div></section>'
+             + ilce_izgara(None, f"{ad}: Gaziantep'in tüm ilçelerinde")
+             + hizmet_kartlari("Diğer hizmetlerimiz", haric=s)
+             + cta_blok())
     sch = [kirinti_schema(yol, url), sss_schema(m["sss"]),
            {"@type": "Service", "name": m["h1"], "serviceType": ad, "provider": {"@id": ISLETME_ID}, "areaServed": {"@type": "City", "name": "Gaziantep"}, "url": ALAN + url}]
     sablon(url, m["title"], m["desc"], govde, "/hizmetler/", sch, og_img=f"/img/{foto}-1400.webp")
@@ -318,44 +331,48 @@ def hizmet_sayfasi(s, ad, foto, kart):
 
 def ilce_sayfasi(s, ad, bulunma, yon, mahalle, paragraf):
     url = f"/{s}-oto-kurtarma/"
-    yol = [("Ana Sayfa", "/"), ("Hizmet Bölgeleri", "/hizmet-bolgeleri/"), (f"{ad} Oto Kurtarma", None)]
+    yol = [("Ana Sayfa", "/"), ("Hizmet Bölgeleri", "/hizmet-bolgeleri/"), (f"{ad} Oto Çekici", None)]
     ayr = bulunma + "n"  # Nizip'te -> Nizip'ten, Oğuzeli'nde -> Oğuzeli'nden
+    sira = [i[0] for i in ILCELER].index(s)
+    foto = GALERI[sira % len(GALERI)]
     mah = ""
     if mahalle:
-        mah = (f"<h2>{E(ad)} mahalleleri</h2><p>{E(ad)}'in tüm mahallelerine gidiyoruz. Örneğin "
-               f"{E(', '.join(mahalle[:-1]))} ve {E(mahalle[-1])} gibi mahallelerde yolda kalan, otoparkta çalışmayan ya da servise götürülmesi gereken aracınız için arayabilirsiniz. "
-               f"Bulunduğunuz sokağı ya da yakınınızdaki bir yeri söylemeniz yeterli.</p>")
-    hz = "".join(f'<li><a href="/{hs}/"><b>{E(ha)}</b></a> — {E(hm)}</li>' for hs, ha, hf, hm in HIZMETLER)
+        mah = (f"<p>{E(ad)}'in tüm mahallelerine gidiyoruz: {E(', '.join(mahalle[:-1]))} ve {E(mahalle[-1])} gibi mahallelerde yolda kalan, "
+               f"otoparkta çalışmayan ya da servise götürülmesi gereken aracınız için arayabilirsiniz.</p>")
     sss = [
-        (f"{bulunma} 7/24 çekici var mı?", f"Evet. {ad} ve çevresinde 7 gün 24 saat çağrı alıyoruz. {TELG} numarasını arayabilir ya da WhatsApp'tan konum gönderebilirsiniz."),
+        (f"{ad} oto çekici numarası nedir?", f"{ad} ve çevresi için 7/24 çekici numaramız {TELG}. Arayabilir ya da aynı numaraya WhatsApp'tan konum gönderebilirsiniz."),
+        (f"{bulunma} gece de çekici geliyor mu?", f"Evet. {ad} ve çevresinde 7 gün 24 saat çağrı alıyoruz; gece, hafta sonu ve tatil günleri dahil."),
+        (f"{bulunma} oto kurtarma ücreti ne kadar?", "Ücret; aracın bulunduğu yer, gideceği adres ve aracın tipine göre değişir. Bilgileri aldıktan sonra fiyatı telefonda baştan söylüyoruz."),
         (f"{ayr} Gaziantep merkeze araç taşıyor musunuz?", f"Evet. Aracınızı {ayr} Şahinbey ve Şehitkamil'deki servislere, sanayiye ya da istediğiniz adrese taşıyoruz."),
-        (f"{bulunma} oto kurtarma ücreti ne kadar?", "Ücret; aracın bulunduğu yer, gideceği adres ve aracın tipine göre değişir. Bilgileri aldıktan sonra size fiyatı baştan söylüyoruz."),
         (f"{ayr} başka bir ile araç transferi yapıyor musunuz?", "Evet. Şehirler arası araç transferi için adresleri ve aracın durumunu iletin; tarih ve fiyatı birlikte planlayalım."),
+        ("Hangi araçları çekiyorsunuz?", "Binek otomobil, SUV, panelvan, kamyonet gibi hafif ticari araçlar ve minibüsleri kayar kasalı çekicimizle taşıyoruz."),
     ]
-    metin = f'''<h2>{E(bulunma)} oto kurtarma ve yol yardım</h2>
-<p>{E(ad)} ve çevresinde yolda kalan, arızalanan ya da kaza yapan araçlar için 7/24 oto kurtarma, çekici ve yol yardım hizmeti veriyoruz. {E(ad)}, Gaziantep'in {E(yon)} tarafında yer alıyor; çağrı geldiğinde aracınızın bulunduğu yere en uygun güzergâhtan ulaşmak için konumunuzu ve aracın durumunu önceden öğreniyoruz.</p>
+    metin = f'''<h2>{E(bulunma)} oto çekici ve oto kurtarma</h2>
+<p>{E(ad)} ve çevresinde yolda kalan, arızalanan ya da kaza yapan araçlar için 7/24 oto çekici, oto kurtarma ve yol yardım hizmeti veriyoruz. {E(ad)}, Gaziantep'in {E(yon)} tarafında yer alıyor; aradığınızda aracın yerini ve durumunu öğrenip size en uygun güzergâhtan ulaşıyoruz.</p>
 <p>{E(paragraf)}</p>{mah}
-<h2>{E(bulunma)} verdiğimiz hizmetler</h2><ul class="bk-liste">{hz}</ul>
-<h2>{E(bulunma)} çağrıdan teslime</h2>
-<p>Bizi aradığınızda önce aracın {E(bulunma)} tam olarak nerede olduğunu, marka-modelini, çalışır durumda olup olmadığını ve nereye gitmesi gerektiğini soruyoruz. Bu bilgilerle fiyatı size baştan söylüyor, ardından yola çıkıyoruz. Olay yerinde aracınızı kayar kasalı çekiciye dikkatle yüklüyor, tekerlek bağlarıyla sabitliyor ve istediğiniz adrese teslim ediyoruz.</p>
-<h2>Beklerken güvenliğiniz</h2>
-<p>Aracı mümkünse yol kenarına ya da güvenli bir alana çekin, dörtlüleri yakın ve reflektörü trafiğin geldiği yöne doğru yeterli mesafeye koyun. Ana yol ve hızlı yollarda aracın içinde beklemek yerine bariyerin arkasında ya da güvenli bir noktada bekleyin. Kaza durumunda yaralı varsa önce 112'yi arayın.</p>
 <h2>{E(ayr)} nereye taşıyoruz?</h2>
-<p>Aracınızı {E(ad)} içinde bir servise ya da ustaya, Gaziantep merkezdeki sanayi bölgelerine, yetkili servislere, galeriye, ekspertize ya da ev adresinize götürebiliyoruz. Başka bir şehre götürmeniz gereken araçlar için de şehirler arası transfer yapıyoruz.</p>
-<h2>{E(ad)} oto kurtarma hakkında sık sorulanlar</h2>{sss_html(sss)}'''
-    govde = (kirinti(yol) + sayfa_bas(f"{ad} Oto Kurtarma ve Çekici 7/24",
-                                      f"{ad} ve çevresinde arızalı, kazalı ya da yolda kalan aracınızı bulunduğu yerden alıp istediğiniz adrese taşıyoruz.",
-                                      None, "", f"Gaziantep · {ad}")
-             + f'''<section class="bk-bolum"><div class="bk-kap bk-iki"><article class="bk-metin">{metin}</article>
-<aside class="bk-yan"><div class="bk-yan-kutu"><h2>{E(ad)} için hemen arayın</h2><p>7/24 çağrı alıyoruz.</p>{butonlar("bk-cta--dik")}</div>
-<figure class="bk-yan-foto">{resim(f"is-{GALERI[[i[0] for i in ILCELER].index(s) % len(GALERI)]:02d}", "Baytak Oto Kurtarma çekici ile araç taşıma", "(max-width: 900px) 100vw, 30vw")}</figure></aside></div></section>'''
-             + ilce_izgara(s, "Diğer ilçeler") + cta_blok(f"{bulunma} yolda mı kaldınız?"))
+<p>Aracınızı {E(ad)} içinde bir servise ya da ustaya, Gaziantep merkezdeki sanayi bölgelerine, yetkili servislere, galeriye, ekspertize ya da ev adresinize götürüyoruz. Başka bir şehre gitmesi gereken araçlar için şehirler arası transfer yapıyoruz.</p>
+<h2>Çekiciyi beklerken güvenliğiniz</h2>
+<p>Aracı mümkünse yol kenarına ya da güvenli bir alana çekin, dörtlüleri yakın ve reflektörü trafiğin geldiği yöne doğru yeterli mesafeye koyun. Ana yol ve hızlı yollarda aracın içinde değil, bariyerin arkasında bekleyin. Kaza durumunda yaralı varsa önce 112'yi arayın.</p>'''
+    govde = (kirinti(yol)
+             + sayfa_bas(f"{ad} Oto Çekici ve Oto Kurtarma 7/24",
+                         f"{bulunma} yolda mı kaldınız? Arızalı, kazalı ya da çalışmayan aracınızı bulunduğu yerden alıp servise, sanayiye ya da istediğiniz adrese taşıyoruz. {ad} çekici için tek numara: {TELG}",
+                         f"is-{foto:02d}", f"{ad} oto çekici: {ALT[foto]}", f"Gaziantep · {ad} · 7/24",
+                         ["7/24 çağrı", "Kayar kasalı çekici", f"{ad} ve köyleri", "Fiyat baştan söylenir"])
+             + guven_seridi()
+             + hizmet_kartlari(f"{bulunma} oto çekici hizmetlerimiz", f"{ad} ve çevresinde arıza, kaza ya da transfer; aracınız için doğru çekici hizmeti.", ilce=ad)
+             + f'<section class="bk-bolum bk-bolum--acik"><div class="bk-kap bk-metin">{metin}</div></section>'
+             + adimlar_blok(f"{bulunma} çekici çağırmak: 4 adım")
+             + galeri_blok(6, "Çekicimizden kareler")
+             + f'<section class="bk-bolum"><div class="bk-kap bk-metin"><h2>{E(ad)} oto çekici hakkında sık sorulanlar</h2>{sss_html(sss)}</div></section>'
+             + ilce_izgara(s, "Diğer ilçelerde de yanınızdayız")
+             + cta_blok(f"{bulunma} yolda mı kaldınız? Hemen arayın."))
     sch = [kirinti_schema(yol, url), sss_schema(sss),
-           {"@type": "Service", "name": f"{ad} Oto Kurtarma ve Çekici", "serviceType": "Oto kurtarma", "provider": {"@id": ISLETME_ID},
+           {"@type": "Service", "name": f"{ad} Oto Çekici ve Oto Kurtarma", "serviceType": "Oto kurtarma ve çekici", "provider": {"@id": ISLETME_ID},
             "areaServed": {"@type": "AdministrativeArea", "name": f"{ad}, Gaziantep"}, "url": ALAN + url}]
-    sablon(url, f"{ad} Oto Kurtarma ve Çekici 7/24 | Baytak Oto Kurtarma",
-           f"{ad} oto kurtarma ve çekici: arızalı, kazalı araç çekme, yol yardım ve şehirler arası araç transferi. 7/24 arayın: {TELG}",
-           govde, "/hizmet-bolgeleri/", sch)
+    sablon(url, f"{ad} Oto Çekici ve Oto Kurtarma 7/24 | Baytak",
+           f"{ad} oto çekici ve oto kurtarma: 7/24 yol yardım, arızalı ve kazalı araç çekme, şehirler arası transfer. Fiyat baştan, hemen arayın: {TELG}",
+           govde, "/hizmet-bolgeleri/", sch, og_img=f"/img/is-{foto:02d}-1400.webp")
 
 
 def bolgeler_sayfasi():
@@ -420,6 +437,23 @@ def iletisim_sayfasi():
            govde, "/iletisim/", [kirinti_schema(yol, "/iletisim/")])
 
 
+def gizlilik_sayfasi():
+    yol = [("Ana Sayfa", "/"), ("Gizlilik ve Çerezler", None)]
+    metin = f'''<h2>Veri sorumlusu</h2>
+<p>{E(FIRMA['uzun'])} — Yetkili: {E(FIRMA['yetkili'])}. Adres: {E(ADRES_TAM)}. Telefon: {E(TELG)}.</p>
+<h2>Hangi bilgileri topluyoruz?</h2>
+<p>Sitemizde form yoktur; adınızı, telefonunuzu ya da adresinizi site üzerinden toplamayız. Bizi telefonla aradığınızda veya WhatsApp'tan yazdığınızda paylaştığınız bilgiler (aracın konumu, marka-modeli, varış adresi) yalnızca çekici hizmetini vermek için kullanılır.</p>
+<h2>Çerezler ve ölçüm</h2>
+<p>Sitemizin nasıl kullanıldığını anlamak ve reklamlarımızın sonuçlarını ölçmek için Google Analytics ve Google Ads hizmetlerini kullanıyoruz. Bu hizmetler tarayıcınıza çerez bırakabilir ve ziyaret edilen sayfa, cihaz türü, yaklaşık konum ve telefon/WhatsApp düğmelerine tıklama gibi anonim kullanım bilgilerini toplar. Çerezleri tarayıcı ayarlarınızdan silebilir ya da engelleyebilirsiniz; Google'ın verileri nasıl kullandığını <a href="https://policies.google.com/technologies/partner-sites?hl=tr" target="_blank" rel="noopener">Google'ın bu sayfasında</a> görebilirsiniz.</p>
+<h2>Haklarınız</h2>
+<p>6698 sayılı Kişisel Verilerin Korunması Kanunu'nun 11. maddesi kapsamındaki talepleriniz için {E(TELG)} numarasından bize ulaşabilirsiniz.</p>'''
+    govde = (kirinti(yol) + sayfa_bas("Gizlilik ve Çerezler", "Sitemizde hangi bilgilerin işlendiğini ve çerezleri nasıl kullandığımızı açıklıyoruz.")
+             + f'<section class="bk-bolum"><div class="bk-kap bk-metin">{metin}</div></section>')
+    sablon("/gizlilik/", "Gizlilik ve Çerez Politikası | Baytak Oto Kurtarma",
+           "Baytak Oto Kurtarma gizlilik ve çerez politikası: site üzerinden form ile veri toplanmaz; Google Analytics ve Google Ads ölçümü kullanılır.",
+           govde, "", [kirinti_schema(yol, "/gizlilik/")])
+
+
 def sayfa_404():
     govde = (sayfa_bas("Sayfa bulunamadı", "Aradığınız sayfa taşınmış ya da hiç var olmamış olabilir. Yolda kaldıysanız bizi hemen arayın.")
              + hizmet_kartlari("Hizmetlerimiz"))
@@ -466,6 +500,7 @@ def main():
     galeri_sayfasi()
     hakkimizda_sayfasi()
     iletisim_sayfasi()
+    gizlilik_sayfasi()
     sayfa_404()
     sm = "".join(f"<url><loc>{ALAN}{u}</loc></url>" for u in SAYFALAR)
     (KOK / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>', encoding="utf-8")
