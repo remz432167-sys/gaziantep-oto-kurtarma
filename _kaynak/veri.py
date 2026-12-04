@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Baytak Oto Kurtarma — site verisi. Teyitli bilgiler: kartvizit (Baytak Oto Kurtarma Yol Yardım,
 Yunus Emre Baytak, 0554 534 90 85, 7/24, şehir içi & şehirler arası transfer) + kullanıcının mesajı (Gaziantep).
+Adres: kullanıcı 2026-12-04 (İstiklal Mah. 76124 Nolu Sk. No:17/B, Şahinbey).
 Teyitsiz iddia (yıl, fiyat, dakika, sigorta anlaşması, garanti) YAZILMAZ."""
 
 FIRMA = {
@@ -12,6 +13,8 @@ FIRMA = {
     "tel_goster": "0554 534 90 85",
     "wa": "905545349085",               # WhatsApp aynı numara varsayıldı — teyit edilecek
     "il": "Gaziantep",
+    "adres": "İstiklal Mah. 76124 Nolu Sk. No:17/B",   # kullanıcı 2026-12-04
+    "ilce": "Şahinbey",
     "gtag": "",                          # AW-/G- kimliği gelince
 }
 

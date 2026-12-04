@@ -108,7 +108,7 @@ def alt():
     return f'''<footer class="bk-footer"><div class="bk-kap bk-footer-grid">
 <div><a class="bk-logo bk-logo--alt" href="/"><img src="/logo.png" width="440" height="100" alt="Baytak Oto Kurtarma · Yol Yardım logosu"></a>
 <p>Gaziantep ve ilçelerinde 7/24 oto kurtarma, çekici, yol yardım ve şehirler arası araç transferi.</p>
-<p class="bk-footer-tel"><a href="tel:{TEL}">{TELG}</a></p><p>Yetkili: {E(FIRMA['yetkili'])}</p></div>
+<p class="bk-footer-tel"><a href="tel:{TEL}">{TELG}</a></p><p>Yetkili: {E(FIRMA['yetkili'])}</p><p>{E(ADRES_TAM)}</p></div>
 <div><h2>Hizmetler</h2><ul>{hz}</ul></div>
 <div><h2>İlçeler</h2><ul>{il}</ul></div>
 </div><div class="bk-kap bk-footer-alt">© {FIRMA['ad']} · Gaziantep · <a href="/iletisim/">İletişim</a></div></footer>
@@ -132,6 +132,8 @@ def gtag_blok():
 
 
 ISLETME_ID = f"{ALAN}/#isletme"
+ADRES_TAM = f"{FIRMA['adres']} {FIRMA['ilce']}/Gaziantep"
+HARITA = "https://www.google.com/maps/search/?api=1&query=" + __import__("urllib.parse").parse.quote(ADRES_TAM)
 
 
 def isletme_schema():
@@ -139,7 +141,7 @@ def isletme_schema():
         "@type": ["AutomotiveBusiness", "EmergencyService"], "@id": ISLETME_ID,
         "name": FIRMA["uzun"], "alternateName": FIRMA["ad"], "url": ALAN + "/", "telephone": TEL,
         "image": f"{ALAN}/img/paylasim.jpg", "founder": {"@type": "Person", "name": FIRMA["yetkili"]},
-        "address": {"@type": "PostalAddress", "addressLocality": "Gaziantep", "addressRegion": "Gaziantep", "addressCountry": "TR"},
+        "address": {"@type": "PostalAddress", "streetAddress": FIRMA["adres"], "addressLocality": FIRMA["ilce"], "addressRegion": "Gaziantep", "addressCountry": "TR"},
         "areaServed": [{"@type": "City", "name": "Gaziantep"}] + [{"@type": "AdministrativeArea", "name": f"{a}, Gaziantep"} for _, a, *_ in ILCELER],
         "openingHoursSpecification": {"@type": "OpeningHoursSpecification",
                                        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
@@ -409,6 +411,7 @@ def iletisim_sayfasi():
 <p>Daha hızlı yardımcı olabilmemiz için şu bilgileri hazır tutun:</p>
 <ul class="bk-liste"><li>Aracın bulunduğu yer (WhatsApp konumu en kolayı)</li><li>Aracın marka ve modeli</li><li>Aracın çalışıp çalışmadığı, kaza ya da arıza durumu</li><li>Aracın götürüleceği adres</li></ul>
 <h2>Yetkili</h2><p>{E(FIRMA['yetkili'])} — {E(FIRMA['uzun'])}</p>
+<h2>Adres</h2><p>{E(ADRES_TAM)}<br><a href="{HARITA}" target="_blank" rel="noopener">Haritada aç</a></p>
 <h2>Hizmet bölgesi</h2><p>Gaziantep ve tüm ilçeleri: Şahinbey, Şehitkamil, Oğuzeli, Nizip, İslahiye, Nurdağı, Araban, Yavuzeli, Karkamış. Şehirler arası araç transferi.</p>'''
     govde = (kirinti(yol) + sayfa_bas("İletişim", "7 gün 24 saat arayabilir ya da WhatsApp'tan konum gönderebilirsiniz.")
              + f'<section class="bk-bolum"><div class="bk-kap bk-metin">{metin}</div></section>')
