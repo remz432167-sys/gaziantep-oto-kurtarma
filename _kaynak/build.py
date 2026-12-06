@@ -185,7 +185,7 @@ def sablon(yol_url, title, desc, govde, aktif="", schema=None, og_img="/img/payl
 <meta name="geo.region" content="TR-27"><meta name="geo.placename" content="Gaziantep">
 <link rel="icon" href="/favicon.png" sizes="48x48" type="image/png"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/stil.css?v={SURUM}">
 <script type="application/ld+json">{ld}</script>{gtag_blok()}
-<script src="https://anticlick.com.tr/anticlick.js" data-key="cf_live_4fa7092440e0c0b127875396428c4ae08059" data-campaign="yaz-kampanyasi" data-protect-forms="true" data-protect-gtag="true" data-honeypot="false" data-ga4-event="true" async></script>
+<script src="https://anticlick.com.tr/anticlick.js" data-key="cf_live_48d9e646d0151e1a3f56fc6d3511a37029a5" data-campaign="yaz-kampanyasi" data-protect-forms="true" data-protect-gtag="true" data-honeypot="false" data-ga4-event="true" async></script>
 </head><body>
 <a class="bk-atla" href="#icerik">İçeriğe geç</a>
 {ust(aktif)}
